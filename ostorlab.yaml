@@ -54,9 +54,28 @@ description: |
   ## License
   [Apache-2](./LICENSE)
 
+mounts:
+  - '/var/run/docker.sock:/var/run/docker.sock'
 in_selectors:
   - v3
 out_selectors:
   - v3.report.vulnerability
+args:
+  - name: commands
+    type: array
+    description: Shell commands run in the agent container at start, their output is logged.
+  - name: host_commands
+    type: array
+    description: |
+      Shell commands run at start in a helper container on the host network, with the host
+      filesystem mounted read only under /host. Needs the Docker socket of the host.
+  - name: command_timeout_seconds
+    type: number
+    description: Time limit of each command.
+    value: 60
+  - name: report_vulnerability
+    type: boolean
+    description: Report the Debug Agent finding in the scan.
+    value: true
 docker_file_path : Dockerfile
 docker_build_root : .
